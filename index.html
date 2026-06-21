@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiddle Shop | فروشگاه ماینکرافت</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===== غیرفعال کردن پریلودر ===== */
+    .preloader {
+      display: none !important;
+    }
+    .page-wrap {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* ===== لایت مود ===== */
+    body.light-mode {
+      background: #f5f0eb;
+      color: #1a1a1a;
+    }
+    body.light-mode .top-bar {
+      background: rgba(245, 240, 235, 0.95);
+      border-bottom-color: rgba(255,111,0,0.15);
+    }
+    body.light-mode .product-card,
+    body.light-mode .feature-card,
+    body.light-mode .stat-card,
+    body.light-mode .testimonial-card {
+      background: rgba(255,255,255,0.8);
+      border-color: rgba(0,0,0,0.05);
+      color: #1a1a1a;
+    }
+    body.light-mode .hero {
+      background: linear-gradient(135deg, rgba(255,138,0,0.1), rgba(255,255,255,0.8));
+    }
+    body.light-mode .brand {
+      background: linear-gradient(135deg, #cc5500, #e65100);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.light-mode .nav-links a {
+      color: #1a1a1a;
+    }
+    body.light-mode .nav-links a:hover {
+      background: rgba(255,111,0,0.15);
+    }
+    body.light-mode .hero p,
+    body.light-mode .section p {
+      color: #555;
+    }
+    body.light-mode .price {
+      color: #e65100;
+    }
+    body.light-mode .user-profile-header {
+      background: rgba(255,111,0,0.08);
+      border-color: rgba(255,111,0,0.15);
+    }
+    body.light-mode .modal {
+      background: #f5f0eb;
+      color: #1a1a1a;
+    }
+    body.light-mode .modal .form-group label {
+      color: #555;
+    }
+    body.light-mode .modal .form-group input,
+    body.light-mode .modal .form-group textarea {
+      background: rgba(255,255,255,0.9);
+      color: #1a1a1a;
+      border-color: rgba(0,0,0,0.1);
+    }
+    body.light-mode .cart-panel {
+      background: rgba(245,240,235,0.98);
+      color: #1a1a1a;
+    }
+    body.light-mode .cart-panel .cart-item .details {
+      color: #888;
+    }
+    body.light-mode .footer {
+      border-top-color: rgba(0,0,0,0.05);
+      color: #888;
+    }
+    body.light-mode .search-box input {
+      background: rgba(255,255,255,0.9);
+      color: #1a1a1a;
+      border-color: rgba(0,0,0,0.1);
+    }
+    body.light-mode .filter-btns button {
+      color: #555;
+      border-color: rgba(0,0,0,0.1);
+    }
+    body.light-mode .filter-btns button:hover {
+      background: rgba(255,111,0,0.1);
+    }
+    body.light-mode .filter-btns button.active {
+      background: rgba(255,111,0,0.15);
+      color: #e65100;
+    }
+    body.light-mode .cart-btn {
+      background: linear-gradient(135deg, #cc5500, #e65100);
+    }
+    body.light-mode .btn-primary {
+      background: linear-gradient(135deg, #cc5500, #e65100);
+      color: #fff;
+    }
+    body.light-mode .btn-secondary {
+      background: rgba(0,0,0,0.05);
+      color: #1a1a1a;
+      border-color: rgba(0,0,0,0.15);
+    }
+    body.light-mode .btn-secondary:hover {
+      background: rgba(0,0,0,0.1);
+    }
+    body.light-mode .register-btn-header,
+    body.light-mode .dashboard-btn-header {
+      background: linear-gradient(135deg, #cc5500, #e65100);
+      color: #fff !important;
+    }
+    body.light-mode .user-profile-header .user-badge-header {
+      color: #e65100;
+      border-color: rgba(230,81,0,0.2);
+      background: rgba(230,81,0,0.08);
+    }
+    body.light-mode .testimonial-card span {
+      color: #e65100;
+    }
+    body.light-mode .cart-panel .cart-item .price {
+      color: #e65100;
+    }
+
+    /* ===== دکمه تغییر تم ===== */
+    .theme-toggle {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-toggle:hover {
+      transform: rotate(30deg) scale(1.05);
+      background: rgba(255,111,0,0.15);
+      border-color: rgba(255,111,0,0.3);
+    }
+    body.light-mode .theme-toggle {
+      background: rgba(0,0,0,0.05);
+      border-color: rgba(0,0,0,0.1);
+      color: #1a1a1a;
+    }
+    body.light-mode .theme-toggle:hover {
+      background: rgba(255,111,0,0.1);
+      border-color: rgba(255,111,0,0.2);
+    }
+
+    /* ===== پارتیکل‌ها ===== */
+    #particles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      animation: floatParticle linear infinite;
+    }
+    @keyframes floatParticle {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(50px, -30px) rotate(90deg) scale(1.1); }
+      50% { transform: translate(-30px, -60px) rotate(180deg) scale(0.9); }
+      75% { transform: translate(40px, -20px) rotate(270deg) scale(1.05); }
+      100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+    }
+
+    /* ===== موس سفارشی ===== */
+    #custom-cursor {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+      z-index: 9999;
+      transition: all 0.1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 20px rgba(255,111,0,0.5));
+    }
+    #cursor-halo {
+      position: fixed;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      background: radial-gradient(circle, rgba(255,111,0,0.12), transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: all 0.15s ease;
+    }
+    @media (max-width: 768px) {
+      #custom-cursor, #cursor-halo {
+        display: none !important;
+      }
+      * {
+        cursor: auto !important;
+      }
+    }
+
+    /* ===== استایل پروفایل ===== */
+    .user-profile-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 111, 0, 0.1);
+      padding: 4px 12px 4px 8px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 111, 0, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .user-profile-header:hover {
+      background: rgba(255, 111, 0, 0.2);
+      border-color: #ff6f00;
+      box-shadow: 0 0 30px rgba(255, 111, 0, 0.15);
+      transform: translateY(-2px);
+    }
+    .user-profile-header .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      flex-shrink: 0;
+      animation: pulseAvatar 2s ease-in-out infinite;
+    }
+    @keyframes pulseAvatar {
+      0%, 100% { box-shadow: 0 0 10px rgba(255,111,0,0.3); }
+      50% { box-shadow: 0 0 30px rgba(255,111,0,0.6); }
+    }
+    .user-profile-header .user-name {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #fff;
+      white-space: nowrap;
+      max-width: 80px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-profile-header .user-badge-header {
+      font-size: 0.55rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: rgba(255, 111, 0, 0.2);
+      color: #ff9100;
+      border: 1px solid rgba(255, 111, 0, 0.2);
+      white-space: nowrap;
+    }
+    .user-profile-header .logout-btn {
+      background: none;
+      border: none;
+      color: #ff4444;
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 0 3px;
+      transition: 0.3s;
+      opacity: 0.5;
+    }
+    .user-profile-header .logout-btn:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    /* ===== دکمه‌های هدر ===== */
+    .nav-link.hidden-link { display: none !important; }
+    .register-btn-header {
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff !important;
+      padding: 6px 16px !important;
+      border-radius: 30px !important;
+      font-weight: 700 !important;
+      font-size: 0.85rem !important;
+      transition: all 0.3s ease !important;
+      box-shadow: 0 4px 15px rgba(245, 124, 0, 0.3) !important;
+      border: none !important;
+    }
+    .register-btn-header:hover {
+      transform: translateY(-2px) scale(1.05) !important;
+      box-shadow: 0 8px 25px rgba(245, 124, 0, 0.5) !important;
+    }
+    .login-btn-header {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff !important;
+      padding: 6px 16px !important;
+      border-radius: 30px !important;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: all 0.3s ease !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    }
+    .login-btn-header:hover {
+      background: rgba(255, 255, 255, 0.15) !important;
+      transform: translateY(-2px) !important;
+    }
+    .dashboard-btn-header {
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff !important;
+      padding: 6px 16px !important;
+      border-radius: 30px !important;
+      font-weight: 700 !important;
+      font-size: 0.85rem !important;
+      transition: all 0.3s ease !important;
+      box-shadow: 0 4px 15px rgba(245, 124, 0, 0.3) !important;
+      border: none !important;
+      text-decoration: none !important;
+    }
+    .dashboard-btn-header:hover {
+      transform: translateY(-2px) scale(1.05) !important;
+      box-shadow: 0 8px 25px rgba(245, 124, 0, 0.5) !important;
+    }
+
+    /* ===== تاپ بار ===== */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      flex-wrap: wrap;
+      background: rgba(18, 18, 18, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link {
+      color: #f5f5f5;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      font-size: 0.85rem;
+    }
+    .nav-link:hover {
+      background: rgba(255, 138, 0, 0.18);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffb347, #ff8a00, #ffb347);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 8px rgba(255, 138, 0, 0.25), 0 0 18px rgba(255, 138, 0, 0.15);
+      animation: glowText 3s ease-in-out infinite;
+    }
+    @keyframes glowText {
+      0%, 100% { text-shadow: 0 0 20px rgba(255,111,0,0.2); }
+      50% { text-shadow: 0 0 40px rgba(255,111,0,0.5); }
+    }
+
+    /* ===== هیرو ===== */
+    .hero {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 1546/423;
+      padding: 40px 16px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(255, 138, 0, 0.3), rgba(0, 0, 0, 0.78)),
+                  url('images/Rimg.jpg') center/100% auto no-repeat;
+      background-blend-mode: overlay;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      box-shadow: inset 0 0 0 1px rgba(255, 138, 0, 0.08);
+      margin-top: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,138,0,0.05), transparent 70%);
+      animation: rotateGlow 20s linear infinite;
+    }
+    @keyframes rotateGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .hero.hero-primary { min-height: 72vh; }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 3.5vw, 4.2rem);
+      letter-spacing: 0.04em;
+      position: relative;
+      z-index: 1;
+      min-height: 80px;
+    }
+    .hero-content { display: grid; gap: 28px; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 138, 0, 0.18);
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 0 28px rgba(255, 138, 0, 0.18);
+      animation: pulseBadge 2s ease-in-out infinite;
+    }
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .hero p {
+      margin: 18px auto 28px;
+      max-width: 760px;
+      color: #c2c2c2;
+      font-size: 1.05rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== دکمه‌ها ===== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      background: linear-gradient(135deg, #ff8a00, #ffb347);
+      color: #111;
+      border: none;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(255, 138, 0, 0.18);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.4s ease;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      min-width: 140px;
+      text-align: center;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ===== سکشن‌ها ===== */
+    .section {
+      margin: 48px 0;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+    }
+    .section h2 { margin-top: 0; font-size: 2rem; }
+    .section p { color: #c2c2c2; line-height: 1.8; }
+
+    /* ===== اسکرول انیمیشن ===== */
+    .feature-card, .testimonial-card, .product-card {
+      opacity: 0;
+      transform: translateY(50px) scale(0.95);
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .feature-card.visible, .testimonial-card.visible, .product-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ===== ریسپانسیو ===== */
+    @media (max-width: 860px) {
+      .section-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+    }
+    @media (max-width: 768px) {
+      .page-wrap { padding: 16px; }
+      .top-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+      .nav-links { justify-content: center; }
+      #user-profile-container { order: -1; display: flex; justify-content: center; }
+      .user-profile-header .user-name { max-width: 60px; font-size: 0.7rem; }
+      .user-profile-header .user-badge-header { font-size: 0.5rem; padding: 1px 6px; }
+      .user-profile-header { padding: 3px 8px 3px 5px; }
+      .user-profile-header .avatar { width: 26px; height: 26px; font-size: 0.7rem; }
+      .register-modal { padding: 20px 18px 18px; width: min(360px, 100%); }
+      .register-modal h2 { font-size: 1.2rem; }
+      .hero h1 { font-size: 2rem; min-height: 60px; }
+      .theme-toggle { width: 34px; height: 34px; font-size: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .user-profile-header .user-name { display: none; }
+      .user-profile-header .user-badge-header { display: none; }
+      .register-modal { padding: 16px 14px 14px; width: min(320px, 100%); border-radius: 18px; }
+      .register-modal h2 { font-size: 1rem; }
+      .register-modal .modal-icon { font-size: 2rem; }
+      .hero h1 { font-size: 1.5rem; min-height: 50px; }
+      .section h2 { font-size: 1.5rem; }
+      .theme-toggle { width: 30px; height: 30px; font-size: 0.9rem; }
+    }
+
+    /* ===== مودال ثبت نام ===== */
+    .register-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(20px);
+      display: grid;
+      place-items: center;
+      padding: 15px;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    .register-modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .register-modal {
+      width: min(400px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 111, 0, 0.15);
+      padding: 28px 25px 25px;
+      position: relative;
+      transform: scale(0.7) rotateX(40deg) translateY(60px);
+      opacity: 0;
+      transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 111, 0, 0.05);
+    }
+    .register-modal-overlay.open .register-modal {
+      transform: scale(1) rotateX(0deg) translateY(0);
+      opacity: 1;
+    }
+    .register-modal::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #ff6f00, #ff9100, #e65100, #ff6f00);
+      background-size: 300% 300%;
+      z-index: -1;
+      animation: gradient-border 4s ease-in-out infinite;
+      opacity: 0.3;
+    }
+    @keyframes gradient-border {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .register-modal .close-register {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .register-modal .close-register:hover {
+      background: rgba(255, 0, 0, 0.2);
+      transform: rotate(90deg);
+    }
+    .register-modal .modal-icon {
+      font-size: 2.5rem;
+      text-align: center;
+      display: block;
+      margin-bottom: 5px;
+      animation: float-icon 3s ease-in-out infinite;
+    }
+    @keyframes float-icon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .register-modal h2 {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ff9100);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .register-modal .subtitle {
+      text-align: center;
+      color: #888;
+      font-size: 0.8rem;
+      margin-bottom: 18px;
+    }
+    .register-modal .form-group {
+      margin-bottom: 12px;
+    }
+    .register-modal .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #ccc;
+      margin-bottom: 4px;
+    }
+    .register-modal .form-group input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    .register-modal .form-group input:focus {
+      outline: none;
+      border-color: #ff6f00;
+      box-shadow: 0 0 30px rgba(255, 111, 0, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .register-modal .form-group input::placeholder {
+      color: #555;
+      font-size: 0.85rem;
+    }
+    .register-modal .admin-field {
+      border-color: rgba(255, 111, 0, 0.2);
+    }
+    .register-modal .admin-label {
+      color: #ff9100 !important;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem !important;
+    }
+    .register-modal .admin-label::after {
+      content: '🔑';
+      font-size: 0.8rem;
+    }
+    .register-modal .submit-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      margin-top: 3px;
+      position: relative;
+      overflow: hidden;
+    }
+    .register-modal .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+      transform: rotate(45deg) translateX(-100%);
+      transition: 0.6s;
+    }
+    .register-modal .submit-btn:hover::before {
+      transform: rotate(45deg) translateX(100%);
+    }
+    .register-modal .submit-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(230, 81, 0, 0.4);
+    }
+    .register-modal .submit-btn:active {
+      transform: scale(0.97);
+    }
+    .register-modal .error-message {
+      color: #ff4444;
+      font-size: 0.75rem;
+      margin-top: 4px;
+      text-align: center;
+      min-height: 20px;
+    }
+    .register-modal .success-message {
+      color: #00ff64;
+      font-size: 0.75rem;
+      margin-top: 4px;
+      text-align: center;
+      min-height: 20px;
+    }
+    .register-modal .form-footer {
+      text-align: center;
+      margin-top: 14px;
+      color: #666;
+      font-size: 0.8rem;
+    }
+    .register-modal .form-footer a {
+      color: #ff9100;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .register-modal .form-footer a:hover {
+      color: #ff6f00;
+    }
+    .register-modal::-webkit-scrollbar {
+      width: 4px;
+    }
+    .register-modal::-webkit-scrollbar-track { background: transparent; }
+    .register-modal::-webkit-scrollbar-thumb {
+      background: #ff6f00;
+      border-radius: 10px;
+    }
+
+    /* ===== سبد خرید ===== */
+    .cart-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+      z-index: 20;
+    }
+    .cart-float-button {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff8a00, #ffb347);
+      color: #111;
+      font-size: 1.5rem;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(255, 138, 0, 0.28);
+      animation: floatCart 3s ease-in-out infinite;
+    }
+    @keyframes floatCart {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .cart-float-button .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0 6px;
+      border: 2px solid #ff8a00;
+    }
+    .cart-panel {
+      display: none;
+      width: min(380px, calc(100vw - 40px));
+      max-height: 80vh;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      background: rgba(18, 18, 18, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .cart-float.open .cart-panel {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .cart-panel-header {
+      padding: 18px 20px;
+      background: rgba(255, 138, 0, 0.14);
+    }
+    .cart-panel-header h3 { margin: 0; font-size: 1.1rem; }
+    .cart-widget-body {
+      display: grid;
+      gap: 18px;
+      padding: 18px 20px 24px;
+    }
+    .cart-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item span { color: #c2c2c2; }
+    .cart-item-details {
+      color: #c2c2c2;
+      margin: 8px 0 0;
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+    .cart-empty { margin: 0; color: #c2c2c2; }
+    .cart-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(255, 138, 0, 0.08);
+    }
+    .cart-total { margin: 0; font-size: 1.1rem; font-weight: 700; }
+    .cart-items-count { margin: 0; color: #c2c2c2; font-size: 0.9rem; }
+    .cart-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-checkout[disabled] { opacity: 0.6; cursor: not-allowed; }
+
+    /* ===== مودال سفارش ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 30;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-overlay .modal {
+      width: min(500px, 100%);
+      background: #141414;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      transform: perspective(800px) rotateX(-15deg) scale(0.8) translateY(50px);
+      opacity: 0;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .modal-overlay.open .modal {
+      transform: perspective(800px) rotateX(0deg) scale(1) translateY(0);
+      opacity: 1;
+    }
+    .modal-overlay.closing .modal {
+      animation: modalClose 0.5s ease forwards;
+    }
+    @keyframes modalClose {
+      from { transform: perspective(800px) rotateX(0deg) scale(1) translateY(0); opacity: 1; }
+      to { transform: perspective(800px) rotateX(15deg) scale(0.8) translateY(50px); opacity: 0; }
+    }
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f5f5f5;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+    .modal-title { margin: 0 0 16px; font-size: 1.4rem; }
+    .modal .form-group {
+      opacity: 0;
+      transform: translateX(20px);
+      animation: slideInField 0.5s ease forwards;
+    }
+    .modal .form-group:nth-child(1) { animation-delay: 0.1s; }
+    .modal .form-group:nth-child(2) { animation-delay: 0.2s; }
+    .modal .form-group:nth-child(3) { animation-delay: 0.3s; }
+    .modal .form-group:nth-child(4) { animation-delay: 0.4s; }
+    .modal .form-group:nth-child(5) { animation-delay: 0.5s; }
+    @keyframes slideInField {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .modal .modal-actions {
+      opacity: 0;
+      animation: fadeInUpModal 0.5s ease 0.6s forwards;
+    }
+    @keyframes fadeInUpModal {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .form-group {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+    .form-group label { font-weight: 600; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #f5f5f5;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none;
+      border-color: #ff6f00;
+      box-shadow: 0 0 30px rgba(255, 111, 0, 0.15);
+    }
+    .modal-actions { display: flex; justify-content: flex-end; }
+    .product-form input[readonly] { opacity: 0.7; }
+
+    .user-id-input { position: relative; }
+    .user-id-input .at-sign {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ff9100;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: rgba(255, 111, 0, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 111, 0, 0.2);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .user-id-input .id-hint { font-size: 0.7rem; color: #666; margin-top: 4px; }
+    .user-id-input .id-hint .required { color: #ff4444; }
+    .user-id-input .id-error { color: #ff4444; font-size: 0.75rem; margin-top: 4px; }
+
+    .footer {
+      text-align: center;
+      padding: 20px 0;
+      color: #c2c2c2;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 30px;
+    }
+
+    /* ===== سکشن‌های داخلی ===== */
+    .feature-grid, .testimonial-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .feature-card, .testimonial-card {
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+      transition: all 0.4s ease;
+    }
+    .feature-card:hover, .testimonial-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 138, 0, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    .testimonial-card span {
+      display: block;
+      margin-top: 16px;
+      color: #ffb347;
+      font-weight: 700;
+    }
+
+    .section-grid {
+      display: grid;
+      gap: 24px;
+      align-items: center;
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+    .product-highlight { display: grid; }
+    .product-card.highlight {
+      background: linear-gradient(135deg, rgba(255, 138, 0, 0.16), rgba(255, 179, 71, 0.1));
+      border-color: rgba(255, 138, 0, 0.22);
+    }
+    .product-card {
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      transition: all 0.4s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 138, 0, 0.2);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+    .product-image {
+      min-height: 200px;
+      border-radius: 20px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .image-skin { background: linear-gradient(135deg, #ff6c00 0%, #ffb347 100%); }
+    .product-card h3 { margin: 0; font-size: 1.25rem; }
+    .product-card p { margin: 0; color: #c2c2c2; }
+    .price {
+      margin-top: auto;
+      font-weight: 700;
+      color: #ffb347;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== هدر ===== -->
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div class="brand">Fiddle Shop</div>
+      
+      <!-- دکمه تغییر تم -->
+      <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="تغییر تم">🌙</button>
+      
+      <div id="user-profile-container"></div>
+      <nav class="nav-links" id="mainNav">
+        <a href="products.html" class="nav-link">محصولات</a>
+        <a href="dashboard.html" class="dashboard-btn-header" id="dashboardHeaderBtn">🚀 داشبورد</a>
+        <a href="#" class="nav-link register-btn-header" id="open-register-btn">📝 ثبت نام</a>
+        <a href="login.html" class="nav-link login-btn-header" id="loginLink">ورود</a>
+        <a href="admin.html" class="nav-link admin-link hidden" id="adminLink">پنل ادمین</a>
+      </nav>
+    </header>
+
+    <!-- ===== هیرو ===== -->
+    <header class="hero hero-primary">
+      <div class="hero-content">
+        <span class="hero-badge">سرویس ویژه طراحی ماینکرافت</span>
+        <h1 id="heroTitle">Fiddle Shop | قدرتمندترین فروشگاه اسکین و تامنیل</h1>
+        <p>طراحی پروفایل، تامنیل و اسکین اختصاصی با استایل ماینکرافتی و سرعت فوق‌العاده.</p>
+        <div class="hero-actions" id="heroActions">
+          <a href="products.html" target="_blank" class="btn-primary">مشاهده محصولات</a>
+          <a href="#" class="btn-secondary" id="open-register-btn-hero">ثبت نام / ورود</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== بخش‌های اصلی ===== -->
+    <main>
+      <section class="section features">
+        <h2>چرا Fiddle Shop؟</h2>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>طراحی سفارشی</h3>
+            <p>هر سفارش با استایل ماینکرافتی و رنگ‌های نارنجی با بک‌گراند بلوکی ساخته می‌شود.</p>
+          </article>
+          <article class="feature-card">
+            <h3>انتخاب سریع</h3>
+            <p>مدیریت سفارش، سبد خرید پرسرعت و پرداخت با تجربه کاربری مدرن.</p>
+          </article>
+          <article class="feature-card">
+            <h3>پشتیبانی ۲۴/۷</h3>
+            <p>ادمین آنلاین و ثبت سفارش اختصاصی همراه با پنل مدیریت حرفه‌ای.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section showcase">
+        <div class="section-grid">
+          <div class="section-text">
+            <h2>محصولات محبوب</h2>
+            <p>محصولات ویژه و پرطرفدار ما برای استارترها و گیمرهای حرفه‌ای آماده شده‌اند.</p>
+          </div>
+          <div class="product-highlight">
+            <div class="product-card highlight">
+              <div class="product-image image-skin"></div>
+              <h3>طراحی اسکین اختصاصی</h3>
+              <p>رنگ‌های سفارشی، جزئیات دقیق و استایل کلاسیک ماینکرافت.</p>
+              <span class="price">۵۰,۰۰۰ تومان</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section testimonials">
+        <h2>نظرات کاربران</h2>
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <p>«طراحی اسکین خیلی خفن بود. سرعت پاسخ‌گویی عالی و نتیجه دقیق بود.»</p>
+            <span>— آرش</span>
+          </article>
+          <article class="testimonial-card">
+            <p>«پنل سفارش حرفه‌ای و راحت، خیلی سریع تونستم همه جزئیات رو انتخاب کنم.»</p>
+            <span>— نسترن</span>
+          </article>
+          <article class="testimonial-card">
+            <p>«احساسی مثل فروشگاه واقعی داشت. طراحی سایتش خیلی چشمگیره.»</p>
+            <span>— پارسا</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== فوتر ===== -->
+    <footer class="footer">
+      <p>© ۲۰۲۶ Fiddle Shop. همه حقوق محفوظ است.</p>
+    </footer>
+  </div>
+
+  <!-- ===== مودال ثبت نام ===== -->
+  <div class="register-modal-overlay" id="registerModal">
+    <div class="register-modal">
+      <button type="button" class="close-register" id="closeRegisterModal">×</button>
+      <span class="modal-icon">🎮</span>
+      <h2>ثبت نام</h2>
+      <p class="subtitle">به جمع گیمرها بپیوند!</p>
+      <form id="register-form-modal">
+        <div class="form-group">
+          <label for="reg-display-name">نام نمایشی</label>
+          <input id="reg-display-name" type="text" placeholder="مثلاً احمد کریمی" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-username">نام کاربری</label>
+          <input id="reg-username" type="text" placeholder="مثلاً player01" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">رمز عبور</label>
+          <input id="reg-password" type="password" placeholder="رمز عبور قوی" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-admin-code" class="admin-label">رمز ادمین (اختیاری)</label>
+          <input id="reg-admin-code" type="password" class="admin-field" placeholder="اگر کد ادمین داری وارد کن">
+        </div>
+        <div id="register-error" class="error-message"></div>
+        <div id="register-success" class="success-message"></div>
+        <button type="submit" class="submit-btn">✨ ثبت نام</button>
+      </form>
+      <div class="form-footer">
+        قبلاً ثبت نام کردی؟ <a href="login.html" id="loginLinkFooter">وارد شو</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== سبد خرید ===== -->
+  <div class="cart-float" aria-live="polite">
+    <button type="button" class="cart-float-button cart-toggle" aria-expanded="false">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-count">۰</span>
+    </button>
+    <div class="cart-panel">
+      <div class="cart-panel-header"><h3>سبد خرید</h3></div>
+      <div class="cart-widget-body">
+        <p class="cart-empty">سبد خرید خالی است.</p>
+        <ul class="cart-list"></ul>
+        <div class="cart-summary">
+          <p class="cart-total">مجموع: ۰ تومان</p>
+          <p class="cart-items-count">تعداد آیتم‌ها: ۰</p>
+        </div>
+        <div class="cart-actions">
+          <button type="button" class="btn-secondary continue-shopping">ادامه خرید</button>
+          <button type="button" class="btn-primary btn-checkout" disabled>پرداخت نهایی</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== مودال فرم سفارش ===== -->
+  <div class="modal-overlay hidden">
+    <div class="modal">
+      <button type="button" class="close-modal" aria-label="بستن فرم">×</button>
+      <h3 class="modal-title">فرم سفارش</h3>
+      <form class="product-form">
+        <div class="form-group">
+          <label for="product-type">محصول</label>
+          <input id="product-type" name="productType" type="text" readonly>
+        </div>
+        <div class="dynamic-fields"></div>
+        <div class="form-group">
+          <label for="extra-notes">توضیحات اضافی</label>
+          <textarea id="extra-notes" name="extraNotes" rows="3" placeholder="مثلاً رنگ مورد علاقه یا جزئیات بیشتر"></textarea>
+        </div>
+        <div class="form-group user-id-input">
+          <label for="user-id">آیدی یاهو/روبیکا/بله <span style="color:#ff4444;">*</span></label>
+          <div style="position:relative;">
+            <input id="user-id" name="userId" type="text" placeholder="your_id" required 
+                   oninput="validateUserId(this)" 
+                   style="padding-left:45px !important;">
+            <span class="at-sign">@</span>
+          </div>
+          <div class="id-hint">
+            <span class="required">*</span> حتماً با <strong>@</strong> شروع شود
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">افزودن به سبد خرید</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // ============================================
+    // ۱. دارک/لایت مود
+    // ============================================
+    function toggleTheme() {
+      const body = document.body;
+      const btn = document.getElementById('themeToggle');
+      body.classList.toggle('light-mode');
+      if (body.classList.contains('light-mode')) {
+        btn.textContent = '☀️';
+        localStorage.setItem('theme', 'light');
+      } else {
+        btn.textContent = '🌙';
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    // بارگذاری تم ذخیره شده
+    if (localStorage.getItem('theme') === 'light') {
+      document.body.classList.add('light-mode');
+      document.getElementById('themeToggle').textContent = '☀️';
+    }
+
+    // ============================================
+    // ۲. پارتیکل‌های ماینکرافتی
+    // ============================================
+    function createParticles() {
+      const container = document.createElement('div');
+      container.id = 'particles-container';
+      document.body.prepend(container);
+
+      const emojis = ['⛏️', '🧱', '🪨', '💎', '🔥', '⚡', '🌟', '🟫', '🟩', '🟦'];
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = 18 + Math.random() * 35;
+        particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        particle.style.cssText = `
+          font-size: ${size}px;
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          opacity: ${0.03 + Math.random() * 0.1};
+          animation-duration: ${18 + Math.random() * 30}s;
+          animation-delay: ${Math.random() * 25}s;
+        `;
+        container.appendChild(particle);
+      }
+    }
+    createParticles();
+
+    // ============================================
+    // ۳. تایپ‌رایتر در هیرو
+    // ============================================
+    function typeWriter() {
+      const texts = [
+        "🎮 قدرتمندترین فروشگاه ماینکرافت",
+        "⚡ طراحی اسکین اختصاصی",
+        "🎨 تامنیل‌های حرفه‌ای",
+        "🔥 پروفایل‌های لوکس",
+        "💰 بهترین قیمت‌ها",
+        "🚀 تحویل فوق‌العاده سریع"
+      ];
+      let index = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      const heroTitle = document.getElementById('heroTitle');
+      if (!heroTitle) return;
+
+      function type() {
+        const currentText = texts[index];
+        if (!isDeleting) {
+          heroTitle.textContent = currentText.substring(0, charIndex + 1);
+          charIndex++;
+          if (charIndex === currentText.length) {
+            isDeleting = true;
+            setTimeout(type, 2500);
+            return;
+          }
+          setTimeout(type, 70 + Math.random() * 50);
+        } else {
+          heroTitle.textContent = currentText.substring(0, charIndex - 1);
+          charIndex--;
+          if (charIndex === 0) {
+            isDeleting = false;
+            index = (index + 1) % texts.length;
+            setTimeout(type, 500);
+            return;
+          }
+          setTimeout(type, 30 + Math.random() * 30);
+        }
+      }
+
+      heroTitle.textContent = '';
+      setTimeout(type, 500);
+    }
+
+    // اجرا بعد از لود
+    setTimeout(typeWriter, 800);
+
+    // ============================================
+    // ۴. اسکرول انیمیشن
+    // ============================================
+    function scrollAnimation() {
+      const elements = document.querySelectorAll('.feature-card, .testimonial-card, .product-card');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+            }, index * 100);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      elements.forEach(el => {
+        observer.observe(el);
+      });
+    }
+    setTimeout(scrollAnimation, 300);
+
+    // ============================================
+    // ۵. موس سفارشی
+    // ============================================
+    function customCursor() {
+      if (window.innerWidth <= 768) return;
+
+      const style = document.createElement('style');
+      style.textContent = `* { cursor: none !important; }`;
+      document.head.appendChild(style);
+
+      // موس
+      const cursor = document.createElement('div');
+      cursor.id = 'custom-cursor';
+      cursor.textContent = '⛏️';
+      document.body.appendChild(cursor);
+
+      // هاله
+      const halo = document.createElement('div');
+      halo.id = 'cursor-halo';
+      document.body.appendChild(halo);
+
+      document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        halo.style.left = e.clientX + 'px';
+        halo.style.top = e.clientY + 'px';
+      });
+
+      document.querySelectorAll('a, button, .btn-add, .product-card, .feature-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.style.transform = 'translate(-50%, -50%) scale(1.3)';
+          halo.style.transform = 'translate(-50%, -50%) scale(1.5)';
+          halo.style.background = 'radial-gradient(circle, rgba(255,111,0,0.25), transparent 70%)';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+          halo.style.transform = 'translate(-50%, -50%) scale(1)';
+          halo.style.background = 'radial-gradient(circle, rgba(255,111,0,0.12), transparent 70%)';
+        });
+      });
+    }
+    setTimeout(customCursor, 500);
+
+    // ============================================
+    // سیستم ثبت نام + پروفایل کاربر
+    // ============================================
+    const ADMIN_CODE = '29thd03kasra';
+    const USERS_KEY = 'fiddle-users';
+    const CURRENT_USER_KEY = 'fiddle-current-user';
+
+    const registerModal = document.getElementById('registerModal');
+    const openRegisterBtns = document.querySelectorAll('#open-register-btn, #open-register-btn-hero');
+    const closeRegisterBtn = document.getElementById('closeRegisterModal');
+    const registerForm = document.getElementById('register-form-modal');
+    const profileContainer = document.getElementById('user-profile-container');
+
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; } catch { return []; }
+    }
+
+    function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
+
+    function getCurrentUser() {
+      try { return JSON.parse(localStorage.getItem(CURRENT_USER_KEY)) || null; } catch { return null; }
+    }
+
+    function saveCurrentUser(user) { localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user)); }
+
+    function clearCurrentUser() { localStorage.removeItem(CURRENT_USER_KEY); }
+
+    function validateUserId(input) {
+      const value = input.value.trim();
+      const errorEl = input.parentElement.parentElement.querySelector('.id-error');
+      if (errorEl) errorEl.remove();
+      if (value.length > 0 && !value.startsWith('@')) {
+        const error = document.createElement('div');
+        error.className = 'id-error';
+        error.textContent = '❌ آیدی باید با @ شروع شود!';
+        input.parentElement.parentElement.appendChild(error);
+        input.style.borderColor = '#ff4444';
+        return false;
+      } else {
+        input.style.borderColor = '#00ff64';
+        return true;
+      }
+    }
+
+    function renderUserProfile() {
+      const user = getCurrentUser();
+      if (!profileContainer) return;
+
+      const registerBtn = document.getElementById('open-register-btn');
+      const loginLink = document.getElementById('loginLink');
+      const loginLinkFooter = document.getElementById('loginLinkFooter');
+      const adminLink = document.getElementById('adminLink');
+      const heroRegisterBtn = document.getElementById('open-register-btn-hero');
+      const dashboardHeaderBtn = document.getElementById('dashboardHeaderBtn');
+
+      if (user) {
+        const firstLetter = (user.displayName || user.username || 'F')[0].toUpperCase();
+        const isAdmin = user.isAdmin || false;
+        profileContainer.innerHTML = `
+          <div class="user-profile-header" id="userProfileBtn">
+            <div class="avatar">${firstLetter}</div>
+            <span class="user-name">${user.displayName || user.username}</span>
+            <span class="user-badge-header">${isAdmin ? '👑 ادمین' : '⭐ کاربر'}</span>
+            <button class="logout-btn" id="logoutBtn" title="خروج">🚪</button>
+          </div>
+        `;
+        if (registerBtn) registerBtn.style.display = 'none';
+        if (loginLink) loginLink.style.display = 'none';
+        if (loginLinkFooter) loginLinkFooter.style.display = 'none';
+        if (heroRegisterBtn) heroRegisterBtn.style.display = 'none';
+        if (dashboardHeaderBtn) {
+          dashboardHeaderBtn.style.display = 'inline-block';
+          dashboardHeaderBtn.textContent = '🚀 داشبورد';
+          dashboardHeaderBtn.href = 'dashboard.html';
+        }
+        document.getElementById('logoutBtn')?.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (confirm('آیا مطمئنی می‌خوای خارج بشی؟')) { clearCurrentUser(); location.reload(); }
+        });
+        document.getElementById('userProfileBtn')?.addEventListener('click', function() {
+          window.location.href = 'dashboard.html';
+        });
+        if (isAdmin && adminLink) adminLink.classList.remove('hidden');
+        else if (adminLink) adminLink.classList.add('hidden');
+      } else {
+        profileContainer.innerHTML =
+        `<div style="display:flex;align-items:center;gap:6px;color:#888;font-size:0.8rem;"><span>👤</span><span>مهمان</span></div>`;
+        if (registerBtn) { registerBtn.style.display = 'inline-block'; registerBtn.textContent = '📝 ثبت نام'; registerBtn.href = '#'; }
+        if (loginLink) loginLink.style.display = 'inline-block';
+        if (loginLinkFooter) loginLinkFooter.style.display = 'inline';
+        if (heroRegisterBtn) { heroRegisterBtn.style.display = 'inline-block'; heroRegisterBtn.textContent = 'ثبت نام / ورود'; }
+        if (adminLink) adminLink.classList.add('hidden');
+        if (dashboardHeaderBtn) dashboardHeaderBtn.style.display = 'none';
+      }
+    }
+
+    function openRegisterModal() {
+      registerModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeRegisterModal() {
+      registerModal.classList.remove('open');
+      document.body.style.overflow = '';
+      registerForm.reset();
+      document.getElementById('register-error').textContent = '';
+      document.getElementById('register-success').textContent = '';
+    }
+
+    openRegisterBtns.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (getCurrentUser()) { window.location.href = 'dashboard.html'; return; }
+        openRegisterModal();
+      });
+    });
+
+    closeRegisterBtn?.addEventListener('click', closeRegisterModal);
+    registerModal?.addEventListener('click', function(e) { if (e.target === this) closeRegisterModal(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeRegisterModal(); });
+
+    registerForm?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const displayName = document.getElementById('reg-display-name').value.trim();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value.trim();
+      const adminCode = document.getElementById('reg-admin-code').value.trim();
+      const errorEl = document.getElementById('register-error');
+      const successEl = document.getElementById('register-success');
+
+      if (!displayName || !username || !password) {
+        errorEl.textContent = '❌ همه فیلدها رو پر کن!';
+        successEl.textContent = '';
+        return;
+      }
+      if (username.length < 3) {
+        errorEl.textContent = '❌ نام کاربری حداقل ۳ کاراکتر!';
+        successEl.textContent = '';
+        return;
+      }
+      if (password.length < 4) {
+        errorEl.textContent = '❌ رمز حداقل ۴ کاراکتر!';
+        successEl.textContent = '';
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.username === username)) {
+        errorEl.textContent = '❌ این نام کاربری قبلاً ثبت شده!';
+        successEl.textContent = '';
+        return;
+      }
+
+      const isAdmin = adminCode === ADMIN_CODE;
+      const newUser = { id: Date.now(), displayName, username, password, isAdmin, createdAt: new Date().toISOString() };
+      users.push(newUser);
+      saveUsers(users);
+      saveCurrentUser(newUser);
+
+      successEl.textContent = `✅ ${isAdmin ? '👑 ادمین عزیز خوش اومدی!' : '🎉 ثبت نام موفق!'}`;
+      errorEl.textContent = '';
+      setTimeout(() => { closeRegisterModal(); location.reload(); }, 1500);
+    });
+
+    document.addEventListener('DOMContentLoaded', function() { renderUserProfile(); });
+    console.log('🔥 Fiddle Shop با موفقیت بارگذاری شد!');
+    console.log('🔑 رمز ادمین: 29thd03kasra');
+    console.log('🌟 دارک/لایت مود، پارتیکل‌ها، تایپ‌رایتر، اسکرول انیمیشن و موس سفارشی فعال!');
+  </script>
+</body>
+</html>

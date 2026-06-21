@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiddle Shop | محصولات</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <style>
+    .preloader { display: none !important; }
+    .page-wrap { opacity: 1 !important; transform: none !important; }
+
+    .user-profile-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 111, 0, 0.1);
+      padding: 4px 12px 4px 8px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 111, 0, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .user-profile-header:hover {
+      background: rgba(255, 111, 0, 0.2);
+      border-color: #ff6f00;
+      box-shadow: 0 0 30px rgba(255, 111, 0, 0.15);
+      transform: translateY(-2px);
+    }
+    .user-profile-header .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      flex-shrink: 0;
+      animation: pulseAvatar 2s ease-in-out infinite;
+    }
+    @keyframes pulseAvatar {
+      0%, 100% { box-shadow: 0 0 10px rgba(255,111,0,0.3); }
+      50% { box-shadow: 0 0 30px rgba(255,111,0,0.6); }
+    }
+    .user-profile-header .user-name {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #fff;
+      white-space: nowrap;
+      max-width: 80px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-profile-header .user-badge-header {
+      font-size: 0.55rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: rgba(255, 111, 0, 0.2);
+      color: #ff9100;
+      border: 1px solid rgba(255, 111, 0, 0.2);
+      white-space: nowrap;
+    }
+    .user-profile-header .logout-btn {
+      background: none;
+      border: none;
+      color: #ff4444;
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 0 3px;
+      transition: 0.3s;
+      opacity: 0.5;
+    }
+    .user-profile-header .logout-btn:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .nav-link.hidden-link { display: none !important; }
+    
+    .register-btn-header {
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff !important;
+      padding: 6px 16px !important;
+      border-radius: 30px !important;
+      font-weight: 700 !important;
+      font-size: 0.85rem !important;
+      transition: all 0.3s ease !important;
+      box-shadow: 0 4px 15px rgba(245, 124, 0, 0.3) !important;
+      border: none !important;
+    }
+    .register-btn-header:hover {
+      transform: translateY(-2px) scale(1.05) !important;
+      box-shadow: 0 8px 25px rgba(245, 124, 0, 0.5) !important;
+    }
+    
+    .dashboard-btn-header {
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff !important;
+      padding: 6px 16px !important;
+      border-radius: 30px !important;
+      font-weight: 700 !important;
+      font-size: 0.85rem !important;
+      transition: all 0.3s ease !important;
+      box-shadow: 0 4px 15px rgba(245, 124, 0, 0.3) !important;
+      border: none !important;
+      text-decoration: none !important;
+    }
+    .dashboard-btn-header:hover {
+      transform: translateY(-2px) scale(1.05) !important;
+      box-shadow: 0 8px 25px rgba(245, 124, 0, 0.5) !important;
+    }
+
+    .theme-toggle {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover {
+      transform: rotate(30deg) scale(1.05);
+      background: rgba(255,111,0,0.15);
+      border-color: rgba(255,111,0,0.3);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      flex-wrap: wrap;
+      background: rgba(18, 18, 18, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link {
+      color: #f5f5f5;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      font-size: 0.85rem;
+    }
+    .nav-link:hover {
+      background: rgba(255, 138, 0, 0.18);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffb347, #ff8a00, #ffb347);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 8px rgba(255, 138, 0, 0.25);
+      animation: glowText 3s ease-in-out infinite;
+    }
+    @keyframes glowText {
+      0%, 100% { text-shadow: 0 0 20px rgba(255,111,0,0.2); }
+      50% { text-shadow: 0 0 40px rgba(255,111,0,0.5); }
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,138,0,0.15), rgba(0,0,0,0.7));
+      padding: 50px 30px;
+      text-align: center;
+      margin: 20px;
+      border-radius: 28px;
+      border: 1px solid rgba(255,138,0,0.1);
+      animation: fadeUp 0.8s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,138,0,0.05), transparent 70%);
+      animation: rotateGlow 20s linear infinite;
+    }
+    @keyframes rotateGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #fff, #ff9100);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      z-index: 1;
+    }
+    .hero p {
+      color: #aaa;
+      font-size: 1.1rem;
+      margin-top: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 30px;
+      background: rgba(255,138,0,0.2);
+      color: #ff9100;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,138,0,0.2);
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 1;
+      animation: pulseBadge 2s ease-in-out infinite;
+    }
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: center;
+      justify-content: space-between;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px 12px 45px;
+      border-radius: 30px;
+      border: 2px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+    .search-box input:focus {
+      outline: none;
+      border-color: #ff6f00;
+      box-shadow: 0 0 30px rgba(255,111,0,0.1);
+    }
+    .search-box .search-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #666;
+      font-size: 1.1rem;
+    }
+    .filter-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btns button {
+      padding: 8px 18px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #888;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 0.85rem;
+    }
+    .filter-btns button:hover {
+      background: rgba(255,111,0,0.1);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .filter-btns button.active {
+      background: rgba(255,111,0,0.2);
+      color: #ff9100;
+      border-color: #ff6f00;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: rgba(255,255,255,0.03);
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      animation: cardFade 0.6s ease forwards;
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+    }
+    .product-card:nth-child(1) { animation-delay: 0.05s; }
+    .product-card:nth-child(2) { animation-delay: 0.08s; }
+    .product-card:nth-child(3) { animation-delay: 0.11s; }
+    .product-card:nth-child(4) { animation-delay: 0.14s; }
+    .product-card:nth-child(5) { animation-delay: 0.17s; }
+    .product-card:nth-child(6) { animation-delay: 0.20s; }
+    .product-card:nth-child(7) { animation-delay: 0.23s; }
+    .product-card:nth-child(8) { animation-delay: 0.26s; }
+    .product-card:nth-child(9) { animation-delay: 0.29s; }
+    .product-card:nth-child(10) { animation-delay: 0.32s; }
+    .product-card:nth-child(11) { animation-delay: 0.35s; }
+    .product-card:nth-child(12) { animation-delay: 0.38s; }
+    .product-card:nth-child(13) { animation-delay: 0.41s; }
+    .product-card:nth-child(14) { animation-delay: 0.44s; }
+    .product-card:nth-child(15) { animation-delay: 0.47s; }
+    .product-card:nth-child(16) { animation-delay: 0.50s; }
+    .product-card:nth-child(17) { animation-delay: 0.53s; }
+    @keyframes cardFade {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255,111,0,0.05), transparent 50%);
+      opacity: 0;
+      transition: 0.5s;
+    }
+    .product-card:hover::before {
+      opacity: 1;
+    }
+    .product-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: rgba(255,111,0,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(255,111,0,0.05);
+    }
+    .product-card .image {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 18px;
+      background: #1a1a2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+      position: relative;
+      transition: 0.5s;
+    }
+    .product-card:hover .image {
+      transform: scale(1.03);
+    }
+    .product-card .image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-card .image .price-tag {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(255,111,0,0.3);
+      z-index: 2;
+      animation: floatTag 3s ease-in-out infinite;
+    }
+    @keyframes floatTag {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .product-card .image .badge-top {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      background: rgba(255,111,0,0.2);
+      color: #ff9100;
+      border: 1px solid rgba(255,111,0,0.2);
+      z-index: 2;
+    }
+    .product-card .image .image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.4));
+      z-index: 1;
+    }
+    .product-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+      transition: 0.3s;
+    }
+    .product-card:hover h3 {
+      color: #ff9100;
+    }
+    .product-card p {
+      color: #888;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .product-card .btn-add {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card .btn-add::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+      transform: rotate(45deg) translateX(-100%);
+      transition: 0.6s;
+    }
+    .product-card .btn-add:hover::before {
+      transform: rotate(45deg) translateX(100%);
+    }
+    .product-card .btn-add:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(230,81,0,0.4);
+    }
+    .product-card .btn-add:active {
+      transform: scale(0.95);
+    }
+    .product-card.featured {
+      border-color: rgba(255,111,0,0.3);
+      background: linear-gradient(135deg, rgba(255,111,0,0.08), rgba(255,111,0,0.02));
+    }
+    .product-card.featured::after {
+      content: '⭐ ویژه';
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 3px 14px;
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff;
+      font-size: 0.6rem;
+      border-radius: 0 0 12px 12px;
+      font-weight: 700;
+      z-index: 2;
+      animation: pulseFeatured 2s ease-in-out infinite;
+    }
+    @keyframes pulseFeatured {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .cart-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      animation: floatCart 3s ease-in-out infinite;
+    }
+    @keyframes floatCart {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .cart-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff;
+      font-size: 1.8rem;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(230,81,0,0.4);
+      position: relative;
+      transition: 0.3s;
+    }
+    .cart-btn:hover {
+      transform: scale(1.1) rotate(-10deg);
+    }
+    .cart-btn .count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #ff4444;
+      color: #fff;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      animation: pop 0.3s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(0); }
+      60% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    .cart-panel {
+      position: fixed;
+      bottom: 100px;
+      right: 24px;
+      width: 370px;
+      max-height: 70vh;
+      background: rgba(20,20,20,0.98);
+      border-radius: 20px;
+      border: 1px solid rgba(255,111,0,0.2);
+      padding: 20px;
+      display: none;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      animation: slideUp 0.4s ease;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .cart-panel.open {
+      display: block;
+    }
+    .cart-panel h3 {
+      color: #ff9100;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+    .cart-panel .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      animation: slideItem 0.3s ease;
+    }
+    @keyframes slideItem {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .cart-panel .cart-item .item-info {
+      flex: 1;
+    }
+    .cart-panel .cart-item .item-info .name {
+      font-size: 0.9rem;
+    }
+    .cart-panel .cart-item .item-info .price {
+      font-size: 0.8rem;
+      color: #ff9100;
+    }
+    .cart-panel .cart-item .item-info .details {
+      font-size: 0.7rem;
+      color: #666;
+      word-break: break-all;
+      margin-top: 2px;
+    }
+    .cart-panel .cart-item .remove-btn {
+      background: rgba(255,0,0,0.2);
+      color: #ff4444;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.7rem;
+      transition: 0.3s;
+    }
+    .cart-panel .cart-item .remove-btn:hover {
+      background: rgba(255,0,0,0.3);
+      transform: scale(1.05);
+    }
+    .cart-panel .cart-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-top: 2px solid rgba(255,111,0,0.2);
+      margin-top: 10px;
+    }
+    .cart-panel .cart-empty {
+      color: #666;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .cart-panel .checkout-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+    .cart-panel .checkout-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(230,81,0,0.3);
+    }
+    .cart-panel .checkout-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(20px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal {
+      background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+      border-radius: 24px;
+      padding: 35px;
+      max-width: 520px;
+      width: 100%;
+      border: 1px solid rgba(255,111,0,0.15);
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+    .modal::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #ff6f00, #ff9100, #e65100, #ff6f00);
+      background-size: 300% 300%;
+      z-index: -1;
+      animation: borderGlow 4s ease-in-out infinite;
+      opacity: 0.3;
+    }
+    @keyframes borderGlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes modalPop {
+      0% { transform: scale(0.7) rotateX(40deg) translateY(60px); opacity: 0; }
+      100% { transform: scale(1) rotateX(0deg) translateY(0); opacity: 1; }
+    }
+    .modal h2 {
+      color: #ff9100;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+    .modal .form-group {
+      margin-bottom: 15px;
+      animation: slideField 0.5s ease forwards;
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    .modal .form-group:nth-child(1) { animation-delay: 0.05s; }
+    .modal .form-group:nth-child(2) { animation-delay: 0.1s; }
+    .modal .form-group:nth-child(3) { animation-delay: 0.15s; }
+    .modal .form-group:nth-child(4) { animation-delay: 0.2s; }
+    .modal .form-group:nth-child(5) { animation-delay: 0.25s; }
+    .modal .form-group:nth-child(6) { animation-delay: 0.3s; }
+    .modal .form-group:nth-child(7) { animation-delay: 0.35s; }
+    .modal .form-group:nth-child(8) { animation-delay: 0.4s; }
+    .modal .form-group:nth-child(9) { animation-delay: 0.45s; }
+    @keyframes slideField {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .modal .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #ccc;
+      margin-bottom: 5px;
+    }
+    .modal .form-group input,
+    .modal .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+    .modal .form-group input:focus,
+    .modal .form-group textarea:focus {
+      outline: none;
+      border-color: #ff6f00;
+      box-shadow: 0 0 30px rgba(255,111,0,0.1);
+    }
+    .modal .form-group input[readonly] {
+      opacity: 0.7;
+      cursor: default;
+    }
+    .modal .form-group input#displayPrice {
+      color: #ff9100;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .modal .upload-group {
+      background: rgba(255, 111, 0, 0.05);
+      border: 1px solid rgba(255, 111, 0, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .modal .upload-group .upload-hint {
+      color: #888;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    .modal .upload-group .upload-hint a {
+      color: #ff9100;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .modal .upload-group .upload-hint a:hover {
+      text-decoration: underline;
+    }
+    .modal .upload-link-input {
+      display: flex;
+      gap: 8px;
+    }
+    .modal .upload-link-input input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      font-size: 0.85rem;
+    }
+    .modal .upload-link-input input:focus {
+      outline: none;
+      border-color: #ff6f00;
+    }
+    .modal .upload-link-input .btn-upload {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      white-space: nowrap;
+      font-size: 0.8rem;
+    }
+    .modal .upload-link-input .btn-upload:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(230,81,0,0.3);
+    }
+    .modal .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 20px;
+      animation: slideField 0.5s ease 0.5s forwards;
+      opacity: 0;
+    }
+    .modal .modal-actions button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .modal .modal-actions .btn-cancel {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+    }
+    .modal .modal-actions .btn-cancel:hover {
+      background: rgba(255,255,255,0.15);
+      transform: scale(1.05);
+    }
+    .modal .modal-actions .btn-submit {
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff;
+    }
+    .modal .modal-actions .btn-submit:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(230,81,0,0.3);
+    }
+    .modal .close-modal {
+      float: left;
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .modal .close-modal:hover {
+      color: #fff;
+      transform: rotate(90deg);
+    }
+    .modal .id-hint {
+      font-size: 0.7rem;
+      color: #666;
+      margin-top: 4px;
+    }
+    .modal .id-hint .required {
+      color: #ff4444;
+    }
+    .modal .card-hint {
+      font-size: 0.7rem;
+      color: #666;
+      margin-top: 4px;
+    }
+    .modal .card-hint .required {
+      color: #ff4444;
+    }
+    .card-copy-wrapper {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      margin-top: 30px;
+    }
+
+    #particles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      animation: floatParticle linear infinite;
+    }
+    @keyframes floatParticle {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(50px, -30px) rotate(90deg) scale(1.1); }
+      50% { transform: translate(-30px, -60px) rotate(180deg) scale(0.9); }
+      75% { transform: translate(40px, -20px) rotate(270deg) scale(1.05); }
+      100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+    }
+
+    #custom-cursor {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+      z-index: 9999;
+      transition: all 0.1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 20px rgba(255,111,0,0.5));
+    }
+    #cursor-halo {
+      position: fixed;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      background: radial-gradient(circle, rgba(255,111,0,0.12), transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: all 0.15s ease;
+    }
+    @media (max-width: 768px) {
+      #custom-cursor, #cursor-halo { display: none !important; }
+      * { cursor: auto !important; }
+    }
+
+    @media (max-width: 768px) {
+      .top-bar { flex-direction: column; align-items: stretch; padding: 12px 16px; }
+      .nav-links { justify-content: center; }
+      .hero { padding: 30px 16px; margin: 10px; }
+      .hero h1 { font-size: 1.8rem; }
+      .product-grid { grid-template-columns: 1fr 1fr; gap: 15px; padding: 10px; }
+      .cart-panel { width: calc(100% - 40px); right: 20px; bottom: 90px; }
+      .user-profile-header .user-name { max-width: 50px; font-size: 0.7rem; }
+      .user-profile-header .user-badge-header { font-size: 0.5rem; padding: 1px 6px; }
+      .modal { padding: 20px; max-width: 100%; margin: 10px; }
+      .card-copy-wrapper { flex-direction: column; }
+      .card-copy-wrapper button { width: 100%; justify-content: center; }
+      .theme-toggle { width: 34px; height: 34px; font-size: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .user-profile-header .user-name { display: none; }
+      .user-profile-header .user-badge-header { display: none; }
+      .modal { padding: 15px; }
+      .theme-toggle { width: 30px; height: 30px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div class="brand">Fiddle Shop</div>
+      <button class="theme-toggle" id="themeToggle" title="تغییر تم">🌙</button>
+      <div id="userProfileContainer"></div>
+      <nav class="nav-links" id="mainNav">
+        <a href="index.html" class="nav-link">خانه</a>
+        <a href="dashboard.html" class="dashboard-btn-header" id="dashboardHeaderBtn">🚀 داشبورد</a>
+        <a href="#" class="nav-link register-btn-header" id="open-register-btn">📝 ثبت نام</a>
+        <a href="login.html" class="nav-link" id="loginLink">ورود</a>
+        <a href="admin.html" class="nav-link admin-link hidden" id="adminLink">پنل ادمین</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <span class="badge">🎯 بزن بریم سفارشی کن</span>
+      <h1 id="heroTitle">محصولات Fiddle Shop</h1>
+      <p>اینجا نمونه محصولات ماینکرافت را ببینید و سفارش خود را ثبت کنید.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="جستجوی محصولات...">
+      </div>
+      <div class="filter-btns">
+        <button class="active" data-filter="all">همه</button>
+        <button data-filter="profile">پروفایل</button>
+        <button data-filter="skin">اسکین</button>
+        <button data-filter="thumbnail">تامنیل</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- 17 محصول با قیمت ۵۰,۰۰۰ تومان -->
+      <div class="product-card featured" data-type="profile" data-name="پروفایل شماره 1" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile1.jpg" alt="پروفایل 1" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>⛏️</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🔥 محبوب</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 1</h3>
+        <p>پروفایل اختصاصی با طراحی ماینکرافتی و جزئیات حرفه‌ای.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card" data-type="profile" data-name="پروفایل شماره 2" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile2.jpg" alt="پروفایل 2" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>⚔️</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">⭐ ویژه</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 2</h3>
+        <p>پروفایل با استایل خاص و رنگ‌های جذاب ماینکرافتی.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card" data-type="profile" data-name="پروفایل شماره 3" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile3.jpg" alt="پروفایل 3" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>🖌️</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🎨 هنری</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 3</h3>
+        <p>طراحی هنری و منحصر‌به‌فرد برای پروفایل ماینکرافت.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card" data-type="profile" data-name="پروفایل شماره 4" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile4.jpg" alt="پروفایل 4" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>🌙</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🌙 شب</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 4</h3>
+        <p>پروفایل با تم شب و رنگ‌های تیره و مرموز.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card featured" data-type="profile" data-name="پروفایل شماره 5" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile5.jpg" alt="پروفایل 5" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>👑</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">👑 سلطنتی</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 5</h3>
+        <p>پروفایل با طراحی سلطنتی و جزئیات لوکس.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card" data-type="profile" data-name="پروفایل شماره 6" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile6.jpg" alt="پروفایل 6" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>🎮</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🎮 گیمینگ</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 6</h3>
+        <p>پروفایل مخصوص گیمرها با استایل گیمینگ جذاب.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card" data-type="profile" data-name="پروفایل شماره 7" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile7.jpg" alt="پروفایل 7" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>🌈</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🌈 رنگارنگ</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 7</h3>
+        <p>پروفایل با رنگ‌های شاد و زنده ماینکرافتی.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card featured" data-type="profile" data-name="پروفایل شماره 8" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile8.jpg" alt="پروفایل 8" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>🔥</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🔥 محبوب</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 8</h3>
+        <p>پروفایل محبوب با طراحی خاص و چشم‌نواز.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card" data-type="profile" data-name="پروفایل شماره 9" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile9.jpg" alt="پروفایل 9" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>🌿</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🌿 طبیعی</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 9</h3>
+        <p>پروفایل با تم طبیعی و رنگ‌های سبز و آبی.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card" data-type="profile" data-name="پروفایل شماره 10" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile10.jpg" alt="پروفایل 10" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>⚡</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">⚡ انرژی</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 10</h3>
+        <p>پروفایل با انرژی و طراحی پویا.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card featured" data-type="profile" data-name="پروفایل شماره 11" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile11.jpg" alt="پروفایل 11" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>⭐</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">⭐ ویژه</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 11</h3>
+        <p>پروفایل ویژه با طراحی منحصر‌به‌فرد.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card" data-type="profile" data-name="پروفایل شماره 12" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile12.jpg" alt="پروفایل 12" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>🎨</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🎨 هنری</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 12</h3>
+        <p>طراحی هنری با جزئیات دقیق ماینکرافتی.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card" data-type="profile" data-name="پروفایل شماره 13" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile13.jpg" alt="پروفایل 13" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>🌙</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🌙 شب</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 13</h3>
+        <p>پروفایل با تم شب و ستاره‌های درخشان.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card featured" data-type="profile" data-name="پروفایل شماره 14" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile14.jpg" alt="پروفایل 14" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>👑</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">👑 سلطنتی</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 14</h3>
+        <p>پروفایل سلطنتی با طلا و جواهرات ماینکرافتی.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card" data-type="profile" data-name="پروفایل شماره 15" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile15.jpg" alt="پروفایل 15" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>🎮</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🎮 گیمینگ</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 15</h3>
+        <p>پروفایل مخصوص گیمرهای حرفه‌ای ماینکرافت.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card" data-type="profile" data-name="پروفایل شماره 16" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile16.jpg" alt="پروفایل 16" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>🌈</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🌈 رنگارنگ</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 16</h3>
+        <p>پروفایل با رنگ‌های شاد و متنوع ماینکرافتی.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+
+      <div class="product-card featured" data-type="profile" data-name="پروفایل شماره 17" data-price="50000">
+        <div class="image">
+          <img src="ProfileNem/Profile17.jpg" alt="پروفایل 17" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;color:#666;\'>🔥</span>'">
+          <div class="image-overlay"></div>
+          <span class="badge-top">🔥 محبوب</span>
+          <span class="price-tag">۵۰,۰۰۰ تومان</span>
+        </div>
+        <h3>پروفایل شماره 17</h3>
+        <p>پروفایل محبوب و پرطرفدار با طراحی خاص.</p>
+        <button class="btn-add" onclick="addToCart(this)">➕ افزودن به سبد خرید</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>© ۲۰۲۶ Fiddle Shop. همه حقوق محفوظ است.</p>
+    </footer>
+  </div>
+
+  <div class="cart-float">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒
+      <span class="count" id="cartCount">0</span>
+    </button>
+  </div>
+
+  <div class="cart-panel" id="cartPanel">
+    <h3>🛒 سبد خرید</h3>
+    <div id="cartItems">
+      <div class="cart-empty">سبد خرید خالی است.</div>
+    </div>
+    <div class="cart-total">
+      <span>مجموع:</span>
+      <span id="cartTotal">۰ تومان</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" disabled onclick="checkout()">پرداخت نهایی</button>
+  </div>
+
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal()">×</button>
+      <h2>📝 فرم سفارش</h2>
+      <form id="orderForm">
+        <div class="form-group">
+          <label>نام محصول</label>
+          <input type="text" id="productName" readonly>
+        </div>
+        <div class="form-group">
+          <label>قیمت</label>
+          <input type="text" id="productPrice" readonly>
+        </div>
+
+        <div class="form-group">
+          <label>آپلود اسکین <span style="color:#ff4444;">*</span></label>
+          <div class="upload-group">
+            <div class="upload-hint">
+              📤 برای آپلود فایل به 
+              <a href="https://uploadkon.ir" target="_blank">uploadkon.ir</a> 
+              بروید و فایل را آپلود کنید.
+            </div>
+            <div class="upload-link-input">
+              <input type="url" id="skinLink" placeholder="لینک فایل آپلود شده را اینجا وارد کنید" required>
+              <button type="button" class="btn-upload" onclick="window.open('https://uploadkon.ir','_blank')">
+                📤 رفتن به آپلود
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>آپلود ریسورس پک (اختیاری)</label>
+          <div class="upload-group">
+            <div class="upload-hint">
+              📤 برای آپلود فایل به 
+              <a href="https://uploadkon.ir" target="_blank">uploadkon.ir</a> 
+              بروید و فایل را آپلود کنید.
+            </div>
+            <div class="upload-link-input">
+              <input type="url" id="resourceLink" placeholder="لینک فایل آپلود شده را اینجا وارد کنید">
+              <button type="button" class="btn-upload" onclick="window.open('https://uploadkon.ir','_blank')">
+                📤 رفتن به آپلود
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cardNumber">شماره کارت جهت پرداخت <span style="color:#ff4444;">*</span></label>
+          <div class="card-copy-wrapper">
+            <input type="text" id="cardNumber" value="6221061221867536" readonly 
+                   style="flex:1; min-width:200px; padding:10px 14px; border-radius:12px; border:2px solid rgba(255,111,0,0.2); background:rgba(255,255,255,0.02); color:#ff9100; font-weight:700; font-size:1rem; cursor:default; font-family:monospace; letter-spacing:2px;">
+            <button type="button" onclick="copyCardNumber()" 
+                    style="padding:10px 18px; border:none; border-radius:12px; background:linear-gradient(135deg, #ff6f00, #e65100); color:#fff; font-weight:700; cursor:pointer; transition:0.3s; white-space:nowrap; display:flex; align-items:center; gap:6px; font-size:0.9rem;">
+              📋 کپی
+            </button>
+          </div>
+          <div id="copyMessage" style="font-size:0.8rem; color:#00ff64; margin-top:4px; opacity:0; transition:0.3s;">
+            ✅ شماره کارت کپی شد!
+          </div>
+          <div class="card-hint">
+            <span style="color:#ff9100;">💳</span> شماره کارت ثابت فروشگاه - مبلغ را به این کارت واریز کنید
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>مبلغ قابل پرداخت</label>
+          <input type="text" id="displayPrice" readonly>
+        </div>
+
+        <div class="form-group">
+          <label>آپلود رسید پرداخت <span style="color:#ff4444;">*</span></label>
+          <div class="upload-group">
+            <div class="upload-hint">
+              📤 بعد از واریز مبلغ به شماره کارت فوق، رسید را در 
+              <a href="https://uploadkon.ir" target="_blank">uploadkon.ir</a> 
+              آپلود کنید و لینک را وارد کنید.
+            </div>
+            <div class="upload-link-input">
+              <input type="url" id="receiptLink" placeholder="لینک رسید آپلود شده را اینجا وارد کنید" required>
+              <button type="button" class="btn-upload" onclick="window.open('https://uploadkon.ir','_blank')">
+                📤 رفتن به آپلود
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="extraNotes">توضیحات اضافی</label>
+          <textarea id="extraNotes" rows="2" placeholder="مثلاً رنگ مورد علاقه یا جزئیات بیشتر"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="userId">آیدی یاهو/روبیکا/بله <span style="color:#ff4444;">*</span></label>
+          <input type="text" id="userId" placeholder="your_id" required>
+          <div class="id-hint">
+            <span class="required">*</span> حتماً با <strong>@</strong> شروع شود
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeModal()">انصراف</button>
+          <button type="submit" class="btn-submit">➕ افزودن به سبد</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function createParticles() {
+      const container = document.createElement('div');
+      container.id = 'particles-container';
+      document.body.prepend(container);
+      const emojis = ['⛏️', '🧱', '🪨', '💎', '🔥', '⚡', '🌟', '🟫', '🟩', '🟦'];
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = 18 + Math.random() * 35;
+        particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        particle.style.cssText = `
+          font-size: ${size}px;
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          opacity: ${0.03 + Math.random() * 0.1};
+          animation-duration: ${18 + Math.random() * 30}s;
+          animation-delay: ${Math.random() * 25}s;
+        `;
+        container.appendChild(particle);
+      }
+    }
+    createParticles();
+
+    function customCursor() {
+      if (window.innerWidth <= 768) return;
+      const style = document.createElement('style');
+      style.textContent = `* { cursor: none !important; }`;
+      document.head.appendChild(style);
+      const cursor = document.createElement('div');
+      cursor.id = 'custom-cursor';
+      cursor.textContent = '⛏️';
+      document.body.appendChild(cursor);
+      const halo = document.createElement('div');
+      halo.id = 'cursor-halo';
+      document.body.appendChild(halo);
+      document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        halo.style.left = e.clientX + 'px';
+        halo.style.top = e.clientY + 'px';
+      });
+      document.querySelectorAll('a, button, .btn-add, .product-card, .feature-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.style.transform = 'translate(-50%, -50%) scale(1.3)';
+          halo.style.transform = 'translate(-50%, -50%) scale(1.5)';
+          halo.style.background = 'radial-gradient(circle, rgba(255,111,0,0.25), transparent 70%)';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+          halo.style.transform = 'translate(-50%, -50%) scale(1)';
+          halo.style.background = 'radial-gradient(circle, rgba(255,111,0,0.12), transparent 70%)';
+        });
+      });
+    }
+    setTimeout(customCursor, 500);
+
+    // ============================================
+    // سیستم لاگین و پروفایل - اصلاح شده
+    // ============================================
+    const API_URL = 'http://localhost:5000/api/order';
+    let cart = [];
+    let selectedProduct = null;
+
+    function getCurrentUser() {
+      try {
+        return JSON.parse(localStorage.getItem('fiddle-current-user') || 'null');
+      } catch {
+        return null;
+      }
+    }
+
+    function renderUserProfile() {
+      const container = document.getElementById('userProfileContainer');
+      const user = getCurrentUser();
+      
+      // المان‌های هدر
+      const registerBtn = document.getElementById('open-register-btn');
+      const loginLink = document.getElementById('loginLink');
+      const adminLink = document.getElementById('adminLink');
+      const dashboardHeaderBtn = document.getElementById('dashboardHeaderBtn');
+
+      if (user) {
+        const firstLetter = (user.displayName || user.username || 'F')[0].toUpperCase();
+        const isAdmin = user.isAdmin || false;
+        
+        // نمایش پروفایل
+        container.innerHTML = `
+          <div class="user-profile-header" id="userProfileBtn">
+            <div class="avatar">${firstLetter}</div>
+            <span class="user-name">${user.displayName || user.username}</span>
+            <span class="user-badge-header">${isAdmin ? '👑 ادمین' : '⭐ کاربر'}</span>
+            <button class="logout-btn" id="logoutBtn" title="خروج">🚪</button>
+          </div>
+        `;
+
+        // ===== مخفی کردن دکمه‌های ورود و ثبت نام =====
+        if (registerBtn) {
+          registerBtn.style.display = 'none';
+        }
+        if (loginLink) {
+          loginLink.style.display = 'none';
+        }
+
+        // ===== نمایش دکمه داشبورد =====
+        if (dashboardHeaderBtn) {
+          dashboardHeaderBtn.style.display = 'inline-block';
+          dashboardHeaderBtn.textContent = '🚀 داشبورد';
+          dashboardHeaderBtn.href = 'dashboard.html';
+        }
+
+        // ===== دکمه خروج =====
+        document.getElementById('logoutBtn')?.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (confirm('آیا مطمئنی می‌خوای خارج بشی؟')) {
+            localStorage.removeItem('fiddle-current-user');
+            location.reload();
+          }
+        });
+
+        // ===== کلیک روی پروفایل =====
+        document.getElementById('userProfileBtn')?.addEventListener('click', function() {
+          window.location.href = 'dashboard.html';
+        });
+
+        // ===== نمایش لینک ادمین =====
+        if (isAdmin && adminLink) {
+          adminLink.classList.remove('hidden');
+        } else if (adminLink) {
+          adminLink.classList.add('hidden');
+        }
+
+      } else {
+        // ===== کاربر وارد نشده =====
+        container.innerHTML = `
+          <div style="display:flex;align-items:center;gap:6px;color:#888;font-size:0.8rem;">
+            <span>👤</span>
+            <span>مهمان</span>
+          </div>
+        `;
+
+        // ===== نمایش دکمه‌های ورود و ثبت نام =====
+        if (registerBtn) {
+          registerBtn.style.display = 'inline-block';
+          registerBtn.textContent = '📝 ثبت نام';
+          registerBtn.href = '#';
+        }
+        if (loginLink) {
+          loginLink.style.display = 'inline-block';
+        }
+
+        // ===== مخفی کردن دکمه داشبورد =====
+        if (dashboardHeaderBtn) {
+          dashboardHeaderBtn.style.display = 'none';
+        }
+
+        if (adminLink) {
+          adminLink.classList.add('hidden');
+        }
+      }
+    }
+
+    // ============================================
+    // سیستم سبد خرید
+    // ============================================
+    function addToCart(btn) {
+      const card = btn.closest('.product-card');
+      const name = card.dataset.name;
+      const price = parseInt(card.dataset.price);
+      selectedProduct = { name, price };
+      document.getElementById('productName').value = name;
+      document.getElementById('productPrice').value = price.toLocaleString('fa-IR') + ' تومان';
+      document.getElementById('displayPrice').value = price.toLocaleString('fa-IR') + ' تومان';
+      document.getElementById('userId').value = '';
+      document.getElementById('extraNotes').value = '';
+      document.getElementById('skinLink').value = '';
+      document.getElementById('resourceLink').value = '';
+      document.getElementById('receiptLink').value = '';
+      document.getElementById('orderModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function copyCardNumber() {
+      const cardInput = document.getElementById('cardNumber');
+      const message = document.getElementById('copyMessage');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cardInput.value).then(() => {
+          message.style.opacity = '1';
+          setTimeout(() => { message.style.opacity = '0'; }, 3000);
+        }).catch(() => {
+          cardInput.select();
+          cardInput.setSelectionRange(0, 99999);
+          document.execCommand('copy');
+          message.style.opacity = '1';
+          setTimeout(() => { message.style.opacity = '0'; }, 3000);
+        });
+      } else {
+        cardInput.select();
+        cardInput.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        message.style.opacity = '1';
+        setTimeout(() => { message.style.opacity = '0'; }, 3000);
+      }
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const userId = document.getElementById('userId').value.trim();
+      const skinLink = document.getElementById('skinLink').value.trim();
+      const receiptLink = document.getElementById('receiptLink').value.trim();
+      if (!userId) { alert('❌ لطفاً آیدی خود را وارد کنید!'); return; }
+      if (!userId.startsWith('@')) { alert('❌ آیدی باید با @ شروع شود!'); return; }
+      if (!skinLink) { alert('❌ لطفاً لینک اسکین را وارد کنید!'); return; }
+      if (!receiptLink) { alert('❌ لطفاً لینک رسید پرداخت را وارد کنید!'); return; }
+      const extraNotes = document.getElementById('extraNotes').value.trim();
+      const resourceLink = document.getElementById('resourceLink').value.trim();
+      const cardNumber = document.getElementById('cardNumber').value.trim();
+      let details = [];
+      details.push(`لینک اسکین: ${skinLink}`);
+      if (resourceLink) details.push(`لینک ریسورس پک: ${resourceLink}`);
+      details.push(`شماره کارت: ${cardNumber}`);
+      details.push(`رسید پرداخت: ${receiptLink}`);
+      if (extraNotes) details.push(`توضیحات: ${extraNotes}`);
+      details.push(`آیدی: ${userId}`);
+      const item = {
+        id: Date.now(),
+        name: selectedProduct.name,
+        price: selectedProduct.price,
+        details: details.join(' • '),
+        userId: userId,
+        skinLink: skinLink,
+        resourceLink: resourceLink,
+        cardNumber: cardNumber,
+        receiptLink: receiptLink,
+        notes: extraNotes
+      };
+      cart.push(item);
+      updateCart();
+      closeModal();
+      const btn = document.querySelector('.cart-btn');
+      btn.style.transform = 'scale(1.3)';
+      setTimeout(() => btn.style.transform = 'scale(1)', 300);
+    });
+
+    function updateCart() {
+      const container = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+      const countEl = document.getElementById('cartCount');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="cart-empty">سبد خرید خالی است.</div>';
+        totalEl.textContent = '۰ تومان';
+        countEl.textContent = '0';
+        checkoutBtn.disabled = true;
+        return;
+      }
+      let html = '';
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        html += `
+          <div class="cart-item">
+            <div class="item-info">
+              <div class="name">${item.name}</div>
+              <div class="price">${item.price.toLocaleString('fa-IR')} تومان</div>
+              <div class="details">${item.details || ''}</div>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${index})">✕</button>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      totalEl.textContent = total.toLocaleString('fa-IR') + ' تومان';
+      countEl.textContent = cart.length;
+      checkoutBtn.disabled = false;
+      countEl.style.animation = 'none';
+      setTimeout(() => countEl.style.animation = 'pop 0.3s ease', 10);
+      try { localStorage.setItem('fiddle-cart', JSON.stringify(cart)); } catch(e) {}
+    }
+
+    function removeFromCart(index) { cart.splice(index, 1); updateCart(); }
+    function toggleCart() { document.getElementById('cartPanel').classList.toggle('open'); }
+    function closeModal() { document.getElementById('orderModal').classList.remove('open'); document.body.style.overflow = ''; }
+
+    async function sendOrderToServer(orderData) {
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderData)
+        });
+        return await response.json();
+      } catch (error) { console.error('❌ خطا:', error); return null; }
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      const orderId = 'F-' + Math.floor(100000 + Math.random() * 900000);
+      const orderData = {
+        id: orderId,
+        date: new Date().toLocaleDateString('fa-IR'),
+        time: new Date().toLocaleTimeString('fa-IR'),
+        username: 'کاربر',
+        total: cart.reduce((sum, item) => sum + item.price, 0),
+        items: cart.map(item => ({
+          name: item.name,
+          price: item.price,
+          details: item.details || '',
+          skinLink: item.skinLink || '',
+          resourceLink: item.resourceLink || '',
+          cardNumber: item.cardNumber || '',
+          receiptLink: item.receiptLink || ''
+        })),
+        details: cart.map(item => item.details).join(' • ')
+      };
+      sendOrderToServer(orderData).then(result => {
+        if (result && result.status === 'success') {
+          alert(`🎉 سفارش شما با شماره ${orderId} ثبت شد!`);
+        } else {
+          alert(`⚠️ سفارش ثبت شد اما در ارسال به بله خطا رخ داد.\nشماره سفارش: ${orderId}`);
+        }
+      });
+      try {
+        const orders = JSON.parse(localStorage.getItem('fiddle-orders') || '[]');
+        orders.push(orderData);
+        localStorage.setItem('fiddle-orders', JSON.stringify(orders));
+      } catch(e) {}
+      cart = [];
+      updateCart();
+      document.getElementById('cartPanel').classList.remove('open');
+    }
+
+    function filterProducts() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const activeFilter = document.querySelector('.filter-btns .active');
+      const filter = activeFilter ? activeFilter.dataset.filter : 'all';
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach(card => {
+        const type = card.dataset.type;
+        const name = card.dataset.name.toLowerCase();
+        const matchFilter = filter === 'all' || type === filter;
+        const matchSearch = name.includes(searchTerm) || searchTerm === '';
+        if (matchFilter && matchSearch) {
+          card.style.display = 'block';
+          card.style.animation = 'cardFade 0.4s ease forwards';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // ===== بارگذاری اولیه =====
+    document.addEventListener('DOMContentLoaded', function() {
+      renderUserProfile();
+      
+      try {
+        const saved = localStorage.getItem('fiddle-cart');
+        if (saved) { cart = JSON.parse(saved) || []; updateCart(); }
+      } catch(e) {}
+      
+      document.querySelectorAll('.filter-btns button').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.filter-btns button').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          filterProducts();
+        });
+      });
+      
+      document.getElementById('searchInput').addEventListener('input', filterProducts);
+      document.getElementById('orderModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+      });
+    });
+  </script>
+</body>
+</html>

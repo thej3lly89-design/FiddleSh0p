@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تور مجازی | Fiddle Shop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0d0d0d;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      direction: rtl;
+    }
+
+    #three-container {
+      width: 100vw;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    /* ===== لودینگ ===== */
+    #loading {
+      position: fixed;
+      inset: 0;
+      background: #0d0d0d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: opacity 1s ease;
+    }
+    #loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #loading .loader {
+      width: 80px;
+      height: 80px;
+      border: 4px solid rgba(255,111,0,0.1);
+      border-top: 4px solid #ff6f00;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    #loading p {
+      color: #ff9100;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* ===== هدر ===== */
+    .header-3d {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      background: linear-gradient(180deg, rgba(0,0,0,0.7), transparent);
+      pointer-events: none;
+    }
+    .header-3d * {
+      pointer-events: auto;
+    }
+    .header-3d .brand {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffb347, #ff6f00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(255,111,0,0.3);
+    }
+    .header-3d .back-btn {
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+    .header-3d .back-btn:hover {
+      background: rgba(255,111,0,0.2);
+      border-color: #ff6f00;
+      transform: translateX(-5px);
+    }
+
+    /* ===== کنترل‌ها ===== */
+    .controls-3d {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+      z-index: 10;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(20px);
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .controls-3d button {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 0.85rem;
+    }
+    .controls-3d button:hover {
+      background: rgba(255,111,0,0.2);
+      border-color: #ff6f00;
+      transform: scale(1.05);
+    }
+    .controls-3d button.active {
+      background: rgba(255,111,0,0.3);
+      border-color: #ff6f00;
+    }
+
+    /* ===== اطلاعات محصول ===== */
+    .product-info-3d {
+      position: fixed;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(20px);
+      padding: 20px 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,111,0,0.15);
+      text-align: center;
+      z-index: 10;
+      opacity: 0;
+      transition: all 0.5s ease;
+      min-width: 250px;
+      pointer-events: none;
+    }
+    .product-info-3d.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .product-info-3d .name {
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .product-info-3d .price {
+      color: #ff9100;
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+    .product-info-3d .desc {
+      color: #888;
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+    .product-info-3d .order-btn {
+      margin-top: 12px;
+      padding: 8px 24px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ff6f00, #e65100);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      pointer-events: auto;
+    }
+    .product-info-3d .order-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 30px rgba(230,81,0,0.3);
+    }
+
+    /* ===== شمارنده ===== */
+    .counter-3d {
+      position: fixed;
+      top: 50%;
+      right: 30px;
+      transform: translateY(-50%);
+      z-index: 10;
+      color: rgba(255,255,255,0.3);
+      font-size: 1.2rem;
+      font-weight: 700;
+      writing-mode: vertical-rl;
+      letter-spacing: 4px;
+      text-shadow: 0 0 20px rgba(255,111,0,0.1);
+    }
+    .counter-3d span {
+      color: #ff9100;
+    }
+
+    /* ===== راهنما ===== */
+    .hint-3d {
+      position: fixed;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.3);
+      font-size: 0.8rem;
+      z-index: 5;
+      text-align: center;
+      animation: fadeHint 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes fadeHint {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+
+    /* ===== ریسپانسیو ===== */
+    @media (max-width: 768px) {
+      .header-3d { padding: 15px; flex-direction: column; gap: 10px; }
+      .header-3d .brand { font-size: 1.3rem; }
+      .controls-3d { bottom: 20px; padding: 10px 16px; flex-wrap: wrap; justify-content: center; }
+      .controls-3d button { font-size: 0.7rem; padding: 6px 12px; }
+      .product-info-3d { bottom: 90px; padding: 15px 20px; min-width: 200px; }
+      .product-info-3d .name { font-size: 1rem; }
+      .counter-3d { right: 12px; font-size: 0.8rem; }
+      .hint-3d { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== لودینگ ===== -->
+  <div id="loading">
+    <div class="loader"></div>
+    <p>🎮 در حال بارگذاری تور مجازی...</p>
+  </div>
+
+  <!-- ===== هدر ===== -->
+  <div class="header-3d">
+    <div class="brand">🎮 Fiddle Shop 3D</div>
+    <a href="products.html" class="back-btn">← بازگشت به فروشگاه</a>
+  </div>
+
+  <!-- ===== کانتینر ۳ بعدی ===== -->
+  <div id="three-container"></div>
+
+  <!-- ===== اطلاعات محصول ===== -->
+  <div class="product-info-3d" id="productInfo">
+    <div class="name" id="infoName">اسکین نارنجی</div>
+    <div class="price" id="infoPrice">۵۰,۰۰۰ تومان</div>
+    <div class="desc" id="infoDesc">اسکین اختصاصی با تم نارنجی</div>
+    <button class="order-btn" onclick="orderProduct()">🛒 سفارش این محصول</button>
+  </div>
+
+  <!-- ===== شمارنده ===== -->
+  <div class="counter-3d" id="counter">۰<span> / ۱۷</span></div>
+
+  <!-- ===== راهنما ===== -->
+  <div class="hint-3d">🖱️ با ماوس بچرخان • 🔍 اسکرول برای زوم</div>
+
+  <!-- ===== کنترل‌ها ===== -->
+  <div class="controls-3d">
+    <button onclick="autoRotateToggle()" id="autoBtn" class="active">🔄 چرخش خودکار</button>
+    <button onclick="resetView()">🎯 نمای اصلی</button>
+    <button onclick="changeView('top')">⬆️ از بالا</button>
+    <button onclick="changeView('side')">➡️ از پهلو</button>
+  </div>
+
+  <!-- ===== Three.js ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // ============================================
+    // تور مجازی ۳ بعدی Fiddle Shop
+    // ============================================
+
+    // ===== محصولات (داده‌ها) =====
+    const products = [
+      { id: 1, name: 'اسکین نارنجی', price: '۵۰,۰۰۰ تومان', desc: 'اسکین اختصاصی با تم نارنجی و جزئیات حرفه‌ای', color: 0xff6f00, emoji: '🔥' },
+      { id: 2, name: 'اسکین نینجا', price: '۵۰,۰۰۰ تومان', desc: 'اسکین نینجایی با استایل خاص و مرموز', color: 0x2d1b69, emoji: '🥷' },
+      { id: 3, name: 'تامنیل گیمینگ', price: '۵۰,۰۰۰ تومان', desc: 'تامنیل حرفه‌ای برای ویدیوهای گیمینگ', color: 0x00b894, emoji: '🎮' },
+      { id: 4, name: 'پروفایل لوکس', price: '۵۰,۰۰۰ تومان', desc: 'پروفایل با طراحی سلطنتی و لوکس', color: 0xffd700, emoji: '👑' },
+      { id: 5, name: 'بنر استریم', price: '۵۰,۰۰۰ تومان', desc: 'بنر مخصوص صفحه استریم و شبکه‌های اجتماعی', color: 0x6c5ce7, emoji: '🎥' },
+      { id: 6, name: 'پک طلایی', price: '۵۰,۰۰۰ تومان', desc: 'همه محصولات در یک پک با تخفیف ویژه', color: 0xfdcb6e, emoji: '⭐' },
+      { id: 7, name: 'اسکین شب', price: '۵۰,۰۰۰ تومان', desc: 'اسکین با تم شب و ستاره‌های درخشان', color: 0x2d3436, emoji: '🌙' },
+      { id: 8, name: 'تامنیل یوتیوب', price: '۵۰,۰۰۰ تومان', desc: 'تامنیل کلیک‌برانگیز برای یوتیوب', color: 0xff0000, emoji: '📺' },
+      { id: 9, name: 'پروفایل ماینکرافت', price: '۵۰,۰۰۰ تومان', desc: 'پروفایل با تم ماینکرافت و بلوکی', color: 0x00b894, emoji: '⛏️' },
+      { id: 10, name: 'اسکین آتش', price: '۵۰,۰۰۰ تومان', desc: 'اسکین با تم آتش و رنگ‌های داغ', color: 0xe17055, emoji: '🔥' },
+      { id: 11, name: 'تامنیل فانتزی', price: '۵۰,۰۰۰ تومان', desc: 'تامنیل با طراحی فانتزی و جذاب', color: 0xa29bfe, emoji: '✨' },
+      { id: 12, name: 'پروفایل سلطنتی', price: '۵۰,۰۰۰ تومان', desc: 'پروفایل با طراحی سلطنتی و طلایی', color: 0xf9ca24, emoji: '👑' },
+      { id: 13, name: 'اسکین یخی', price: '۵۰,۰۰۰ تومان', desc: 'اسکین با تم یخ و رنگ‌های آبی', color: 0x74b9ff, emoji: '❄️' },
+      { id: 14, name: 'بنر گیمینگ', price: '۵۰,۰۰۰ تومان', desc: 'بنر مخصوص کانال‌های گیمینگ', color: 0x6c5ce7, emoji: '🎮' },
+      { id: 15, name: 'پک الماسی', price: '۵۰,۰۰۰ تومان', desc: 'پک ویژه با محصولات لوکس', color: 0x00cec9, emoji: '💎' },
+      { id: 16, name: 'اسکین جنگجو', price: '۵۰,۰۰۰ تومان', desc: 'اسکین با استایل جنگجوی ماینکرافت', color: 0xe17055, emoji: '⚔️' },
+      { id: 17, name: 'تامنیل خاص', price: '۵۰,۰۰۰ تومان', desc: 'تامنیل با طراحی منحصر‌به‌فرد', color: 0xfd79a8, emoji: '🎨' }
+    ];
+
+    // ===== متغیرها =====
+    let currentIndex = 0;
+    let isAutoRotate = true;
+    let scene, camera, renderer;
+    let productMeshes = [];
+    let selectedMesh = null;
+    let raycaster, mouse;
+    let clock = new THREE.Clock();
+    let radius = 8;
+    let angle = 0;
+
+    // ===== مقداردهی اولیه =====
+    function init() {
+      // صحنه
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0d0d0d);
+
+      // دوربین
+      camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 3, 12);
+      camera.lookAt(0, 0, 0);
+
+      // رندرر
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.2;
+      document.getElementById('three-container').appendChild(renderer.domElement);
+
+      // ===== نورها =====
+      // نور محیط
+      const ambientLight = new THREE.AmbientLight(0x404060, 0.4);
+      scene.add(ambientLight);
+
+      // نور اصلی
+      const mainLight = new THREE.DirectionalLight(0xffdd88, 1.5);
+      mainLight.position.set(5, 10, 7);
+      mainLight.castShadow = true;
+      scene.add(mainLight);
+
+      // نور پرکننده
+      const fillLight = new THREE.DirectionalLight(0x4488ff, 0.3);
+      fillLight.position.set(-5, 0, 5);
+      scene.add(fillLight);
+
+      // نور پس‌زمینه
+      const rimLight = new THREE.DirectionalLight(0xffffff, 0.2);
+      rimLight.position.set(0, -5, -5);
+      scene.add(rimLight);
+
+      // هاله نارنجی از پایین
+      const glowLight = new THREE.PointLight(0xff6f00, 1, 20);
+      glowLight.position.set(0, -3, 0);
+      scene.add(glowLight);
+
+      // ===== زمین =====
+      const groundGeo = new THREE.PlaneGeometry(30, 30);
+      const groundMat = new THREE.MeshStandardMaterial({
+        color: 0x1a1a2e,
+        roughness: 0.8,
+        metalness: 0.2,
+        transparent: true,
+        opacity: 0.8
+      });
+      const ground = new THREE.Mesh(groundGeo, groundMat);
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -2.5;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      // ===== گرید =====
+      const gridHelper = new THREE.GridHelper(20, 20, 0xff6f00, 0xff6f00);
+      gridHelper.position.y = -2.4;
+      gridHelper.material.transparent = true;
+      gridHelper.material.opacity = 0.1;
+      scene.add(gridHelper);
+
+      // ===== حلقه نورانی =====
+      const ringGeo = new THREE.TorusGeometry(4.5, 0.02, 16, 100);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xff6f00, transparent: true, opacity: 0.2 });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = -2.3;
+      scene.add(ring);
+
+      // ===== ایجاد محصولات =====
+      createProducts();
+
+      // ===== Raycaster برای انتخاب =====
+      raycaster = new THREE.Raycaster();
+      mouse = new THREE.Vector2();
+
+      // ===== رویدادها =====
+      window.addEventListener('resize', onResize);
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('click', onMouseClick);
+      document.addEventListener('keydown', onKeyDown);
+
+      // ===== شروع =====
+      animate();
+
+      // ===== مخفی کردن لودینگ =====
+      setTimeout(() => {
+        document.getElementById('loading').classList.add('hidden');
+      }, 1500);
+
+      // ===== انتخاب محصول اول =====
+      setTimeout(() => {
+        selectProduct(0);
+      }, 2000);
+
+      // ===== بروزرسانی شمارنده =====
+      updateCounter();
+    }
+
+    // ===== ایجاد محصولات =====
+    function createProducts() {
+      const total = products.length;
+      
+      // ایجاد یک گروه برای چرخش
+      const group = new THREE.Group();
+      scene.add(group);
+
+      for (let i = 0; i < total; i++) {
+        const product = products[i];
+        const angle = (i / total) * Math.PI * 2;
+        const radius = 5;
+
+        // ===== کپسول/استوانه با دیواره‌های گرد =====
+        const groupItem = new THREE.Group();
+
+        // بدنه اصلی (کپسول)
+        const bodyGeo = new THREE.CylinderGeometry(0.8, 0.8, 1.8, 32, 32);
+        const bodyMat = new THREE.MeshStandardMaterial({
+          color: product.color,
+          roughness: 0.2,
+          metalness: 0.7,
+          emissive: product.color,
+          emissiveIntensity: 0.05,
+          transparent: true,
+          opacity: 0.95
+        });
+        const body = new THREE.Mesh(bodyGeo, bodyMat);
+        body.castShadow = true;
+        body.position.y = 0;
+        groupItem.add(body);
+
+        // کره بالا
+        const topSphere = new THREE.Mesh(
+          new THREE.SphereGeometry(0.8, 32, 32),
+          bodyMat
+        );
+        topSphere.position.y = 0.9;
+        topSphere.castShadow = true;
+        groupItem.add(topSphere);
+
+        // کره پایین
+        const bottomSphere = new THREE.Mesh(
+          new THREE.SphereGeometry(0.8, 32, 32),
+          bodyMat
+        );
+        bottomSphere.position.y = -0.9;
+        bottomSphere.castShadow = true;
+        groupItem.add(bottomSphere);
+
+        // ===== حلقه دور محصول =====
+        const ringItem = new THREE.Mesh(
+          new THREE.TorusGeometry(1.0, 0.03, 16, 32),
+          new THREE.MeshBasicMaterial({ color: 0xff6f00, transparent: true, opacity: 0.3 })
+        );
+        ringItem.rotation.x = Math.PI / 2;
+        ringItem.position.y = 0;
+        groupItem.add(ringItem);
+
+        // ===== حلقه دوم =====
+        const ring2 = new THREE.Mesh(
+          new THREE.TorusGeometry(1.0, 0.02, 16, 32),
+          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1 })
+        );
+        ring2.rotation.z = Math.PI / 3;
+        ring2.position.y = 0;
+        groupItem.add(ring2);
+
+        // ===== ایموجی روی محصول =====
+        const canvas = document.createElement('canvas');
+        canvas.width = 128;
+        canvas.height = 128;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = 'rgba(0,0,0,0)';
+        ctx.fillRect(0, 0, 128, 128);
+        ctx.font = '80px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(product.emoji || '🎮', 64, 68);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false });
+        const sprite = new THREE.Sprite(spriteMat);
+        sprite.scale.set(0.8, 0.8, 1);
+        sprite.position.y = 1.8;
+        groupItem.add(sprite);
+
+        // ===== نام محصول =====
+        const labelCanvas = document.createElement('canvas');
+        labelCanvas.width = 256;
+        labelCanvas.height = 64;
+        const lctx = labelCanvas.getContext('2d');
+        lctx.fillStyle = 'rgba(0,0,0,0)';
+        lctx.fillRect(0, 0, 256, 64);
+        lctx.font = 'bold 28px Vazir, Segoe UI, sans-serif';
+        lctx.textAlign = 'center';
+        lctx.textBaseline = 'middle';
+        lctx.fillStyle = '#ffffff';
+        lctx.fillText(product.name.length > 12 ? product.name.slice(0, 12) + '...' : product.name, 128, 34);
+
+        const labelTexture = new THREE.CanvasTexture(labelCanvas);
+        const labelMat = new THREE.SpriteMaterial({ map: labelTexture, transparent: true, depthTest: false });
+        const label = new THREE.Sprite(labelMat);
+        label.scale.set(2.5, 0.6, 1);
+        label.position.y = -2.2;
+        groupItem.add(label);
+
+        // ======= موقعیت‌دهی ======
+        const x = Math.sin(angle) * radius;
+        const z = Math.cos(angle) * radius;
+        groupItem.position.set(x, 0, z);
+        
+        // چرخش به سمت مرکز
+        groupItem.lookAt(0, 0, 0);
+        groupItem.rotateY(Math.PI);
+
+        // ذخیره اطلاعات
+        groupItem.userData = {
+          index: i,
+          product: product,
+          angle: angle,
+          radius: radius,
+          baseY: 0,
+          targetY: 0
+        };
+
+        group.add(groupItem);
+        productMeshes.push(groupItem);
+      }
+
+      // ذخیره گروه برای چرخش
+      scene.userData.group = group;
+    }
+
+    // ===== انتخاب محصول =====
+    function selectProduct(index) {
+      // حذف انتخاب قبلی
+      if (selectedMesh) {
+        const prevMat = selectedMesh.children[0].material;
+        if (prevMat) {
+          prevMat.emissiveIntensity = 0.05;
+        }
+      }
+
+      currentIndex = index;
+      const target = productMeshes[index];
+      if (!target) return;
+
+      selectedMesh = target;
+      const mat = target.children[0].material;
+      if (mat) {
+        mat.emissiveIntensity = 0.3;
+      }
+
+      // انیمیشن حرکت دوربین
+      const pos = target.position.clone();
+      const targetPos = new THREE.Vector3(pos.x * 1.2, 0.5, pos.z * 1.2);
+      
+      // حرکت دوربین به سمت محصول
+      gsapTo(camera.position, targetPos, 800);
+      camera.lookAt(0, 0, 0);
+
+      // نمایش اطلاعات
+      const product = products[index];
+      document.getElementById('infoName').textContent = product.emoji + ' ' + product.name;
+      document.getElementById('infoPrice').textContent = product.price;
+      document.getElementById('infoDesc').textContent = product.desc;
+      document.getElementById('productInfo').classList.add('show');
+
+      updateCounter();
+    }
+
+    // ===== انیمیشن ساده =====
+    function gsapTo(obj, target, duration) {
+      const start = {
+        x: obj.x,
+        y: obj.y,
+        z: obj.z
+      };
+      const startTime = Date.now();
+
+      function update() {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+
+        obj.x = start.x + (target.x - start.x) * ease;
+        obj.y = start.y + (target.y - start.y) * ease;
+        obj.z = start.z + (target.z - start.z) * ease;
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+      update();
+    }
+
+    // ===== بروزرسانی شمارنده =====
+    function updateCounter() {
+      document.getElementById('counter').innerHTML = `${currentIndex + 1}<span> / ${products.length}</span>`;
+    }
+
+    // ===== چرخش خودکار =====
+    function autoRotateToggle() {
+      isAutoRotate = !isAutoRotate;
+      document.getElementById('autoBtn').classList.toggle('active');
+    }
+
+    function resetView() {
+      gsapTo(camera.position, new THREE.Vector3(0, 3, 12), 800);
+      camera.lookAt(0, 0, 0);
+    }
+
+    function changeView(view) {
+      let pos;
+      switch(view) {
+        case 'top': pos = new THREE.Vector3(0, 12, 0.1); break;
+        case 'side': pos = new THREE.Vector3(12, 1, 0); break;
+        default: pos = new THREE.Vector3(0, 3, 12);
+      }
+      gsapTo(camera.position, pos, 800);
+      camera.lookAt(0, 0, 0);
+    }
+
+    // ===== سفارش محصول =====
+    function orderProduct() {
+      const product = products[currentIndex];
+      localStorage.setItem('fiddle-quick-order', JSON.stringify({
+        name: product.name,
+        price: product.price,
+        from: '3d-tour'
+      }));
+      window.location.href = 'products.html';
+    }
+
+    // ===== رویدادها =====
+    function onResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function onMouseMove(event) {
+      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+    }
+
+    function onMouseClick(event) {
+      raycaster.setFromCamera(mouse, camera);
+      
+      // بررسی برخورد با محصولات
+      for (let mesh of productMeshes) {
+        const intersects = raycaster.intersectObjects(mesh.children, true);
+        if (intersects.length > 0) {
+          const index = mesh.userData.index;
+          if (index !== undefined && index !== currentIndex) {
+            selectProduct(index);
+          }
+          return;
+        }
+      }
+    }
+
+    function onKeyDown(event) {
+      if (event.key === 'ArrowLeft') {
+        const next = (currentIndex - 1 + products.length) % products.length;
+        selectProduct(next);
+      } else if (event.key === 'ArrowRight') {
+        const next = (currentIndex + 1) % products.length;
+        selectProduct(next);
+      } else if (event.key === ' ') {
+        event.preventDefault();
+        autoRotateToggle();
+      } else if (event.key === 'r' || event.key === 'R') {
+        resetView();
+      }
+    }
+
+    // ===== انیمیشن =====
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const time = clock.getElapsedTime();
+      const group = scene.userData.group;
+      
+      if (group && isAutoRotate) {
+        group.rotation.y += 0.005;
+      }
+
+      // انیمیشن شناور محصولات
+      productMeshes.forEach((mesh, i) => {
+        const float = Math.sin(time * 0.8 + i * 0.5) * 0.15;
+        mesh.position.y = float;
+        
+        // چرخش ملایم هر محصول
+        mesh.rotation.y += 0.005;
+        mesh.rotation.x = Math.sin(time * 0.3 + i) * 0.03;
+      });
+
+      // به‌روزرسانی حلقه‌ها
+      const ring = scene.children.find(c => c.isMesh && c.geometry.type === 'TorusGeometry');
+      if (ring) {
+        ring.rotation.z += 0.005;
+      }
+
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+    }
+
+    // ===== شروع =====
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>
